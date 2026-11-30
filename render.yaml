@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: sunwin-dashboard-api
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeploy: true
+    disk:
+      name: sunwin-persistent-data
+      mountPath: /app/persist
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SUNWIN_HOST
+        value: 0.0.0.0
+      - key: SUNWIN_GAMES
+        value: all
+      - key: SUNWIN_DATA_DIR
+        value: /app/persist/data
+      - key: SUNWIN_SESSION_FILE
+        value: /app/persist/sessions/session.json
+      - key: SUNWIN_USERNAME
+        sync: false
+      - key: SUNWIN_PASSWORD
+        sync: false
+      - key: DASHBOARD_USER
+        sync: false
+      - key: DASHBOARD_PASSWORD
+        sync: false
